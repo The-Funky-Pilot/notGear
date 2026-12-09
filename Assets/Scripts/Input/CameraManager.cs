@@ -1,3 +1,6 @@
 ﻿using UnityEngine;
 
-public class CameraManager : MonoBehaviour { }
+namespace Stealth
+{
+    public class CameraManager : MonoBehaviour { }
+}
