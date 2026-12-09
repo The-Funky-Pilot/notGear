@@ -1,0 +1,43 @@
+using Stealth;
+using UnityEngine;
+
+namespace Stealth
+{
+    public abstract class BaseState : IState
+    {
+
+        protected readonly PlayerController player;
+        protected readonly Animator animator;
+
+        protected static readonly int LocomotionHash = Animator.StringToHash(name:"Locomotion");
+        protected static readonly int JumpHash = Animator.StringToHash(name: "Jump");
+
+        protected const float CrossFadeDuration = 0.1f;
+
+        protected BaseState(PlayerController player, Animator animator)
+        {
+            this.player = player;
+            this.animator = animator;
+        }
+        public virtual void FixedUpdate()
+        {
+            //noop
+        }
+
+        public virtual void OnEnter()
+        {
+            //noop
+        }
+
+        public virtual void OnExit()
+        {
+            //noop
+        }
+
+        public virtual void Update()
+        {
+            //noope
+        }
+    }
+}
+
