@@ -1,5 +1,12 @@
 {
   "dependencies": {
+    "com.kylewbanks.scenerefattribute": {
+      "version": "https://github.com/KyleBanks/scene-ref-attribute.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "d08f4b0500e4bdbcc7608edd5285b215a0cd9507"
+    },
     "com.unity.ai.navigation": {
       "version": "2.0.11",
       "depth": 0,
