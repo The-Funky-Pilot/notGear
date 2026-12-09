@@ -167,6 +167,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7413344840680693326, guid: cc91c8ba8b9a34f4d99e70d721f60b64, type: 3}
+      propertyPath: m_Avatar
+      value: 
+      objectReference: {fileID: 9000000, guid: c98c186c41e9fc84ead07cf0ff2a7815, type: 2}
+    - target: {fileID: 7413344840680693326, guid: cc91c8ba8b9a34f4d99e70d721f60b64, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 234d04689d8cc5847a83472d87c1e8ce, type: 2}
     - target: {fileID: 7647134206250791342, guid: cc91c8ba8b9a34f4d99e70d721f60b64, type: 3}
       propertyPath: m_Name
       value: Player
@@ -205,13 +213,13 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 2
+  m_Height: 1.6
   m_Radius: 0.5
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 0.87, z: 0}
 --- !u!114 &173217621
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -224,13 +232,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9dc33f1272ca4e37bf22c99879fbdba3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stealth.PlayerController
-  controller: {fileID: 0}
-  animator: {fileID: 0}
-  freeLookVCam: {fileID: 0}
+  controller: {fileID: 173217620}
+  animator: {fileID: 173217622}
+  freeLookVCam: {fileID: 320634844}
   input: {fileID: 11400000, guid: f482405a524da4e4c9433461cf5239cc, type: 2}
   moveSpeed: 6
   rotationSpeed: 15
   smoothTime: 0.2
+--- !u!95 &173217622 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 7413344840680693326, guid: cc91c8ba8b9a34f4d99e70d721f60b64, type: 3}
+  m_PrefabInstance: {fileID: 173217618}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &320634838
 GameObject:
   m_ObjectHideFlags: 0
@@ -245,6 +258,8 @@ GameObject:
   - component: {fileID: 320634842}
   - component: {fileID: 320634841}
   - component: {fileID: 320634840}
+  - component: {fileID: 320634845}
+  - component: {fileID: 320634846}
   m_Layer: 0
   m_Name: FreeLook Camera
   m_TagString: Untagged
@@ -326,12 +341,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 320634838}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a076c17fe76165e4f8ed21498b877bf9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineFreeLookModifier
-  Easing: 0
+  Easing: 0.056
   Modifiers: []
   references:
     version: 2
@@ -388,13 +403,13 @@ MonoBehaviour:
   Radius: 5
   Orbits:
     Top:
-      Radius: 2
-      Height: 5
+      Radius: 3
+      Height: 10
     Center:
-      Radius: 4
+      Radius: 10
       Height: 2.25
     Bottom:
-      Radius: 2.5
+      Radius: 6
       Height: 0.1
     SplineCurvature: 0.5
   RecenteringTarget: 2
@@ -471,6 +486,53 @@ MonoBehaviour:
       BarrelClipping: 0.25
       Anamorphism: 0
   BlendHint: 0
+--- !u!114 &320634845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 320634838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68bb026fafb42b14791938953eaace77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineBasicMultiChannelPerlin
+  NoiseProfile: {fileID: 0}
+  PivotOffset: {x: 0, y: 0, z: 0}
+  AmplitudeGain: 1
+  FrequencyGain: 1
+  m_NoiseOffsets: {x: 0, y: 0, z: 0}
+--- !u!114 &320634846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 320634838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca7de3aefa901374ba29464584a3109a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineDecollider
+  CameraRadius: 0.4
+  Decollision:
+    Enabled: 0
+    ObstacleLayers:
+      serializedVersion: 2
+      m_Bits: 1
+    UseFollowTarget:
+      Enabled: 0
+      YOffset: 0
+    Damping: 0.5
+    SmoothingTime: 0
+  TerrainResolution:
+    Enabled: 1
+    TerrainLayers:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    MaximumRaycast: 10
+    Damping: 0.5
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -1163,6 +1225,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2028261921}
+  - component: {fileID: 2028261922}
   m_Layer: 0
   m_Name: CameraSystem
   m_TagString: Untagged
@@ -1188,6 +1251,23 @@ Transform:
   - {fileID: 410087041}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2028261922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2028261920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffc25a82f6754e6dbba03bab99b5ada4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stealth.CameraManager
+  input: {fileID: 11400000, guid: f482405a524da4e4c9433461cf5239cc, type: 2}
+  freeLookVCam: {fileID: 320634844}
+  speedMultiplier: 1
+  horizontalMaxSpeed: 300
+  verticalMaxSpeed: 100
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

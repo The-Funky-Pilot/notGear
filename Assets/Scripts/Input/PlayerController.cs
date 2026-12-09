@@ -11,7 +11,7 @@ namespace Stealth
         [Header("References")]
         [SerializeField, Self] CharacterController controller;
         [SerializeField, Self] Animator animator;
-        [SerializeField, Anywhere] CinemachineFreeLook freeLookVCam;
+        [SerializeField, Anywhere] CinemachineCamera freeLookVCam;
         [SerializeField, Anywhere] InputReader input;
         
         [Header("Settings")]
@@ -23,6 +23,8 @@ namespace Stealth
         
         float currentSpeed;
         float velocity;
+        
+        static readonly int Speed = Animator.StringToHash("Speed");
 
         Transform mainCam;
 
@@ -34,11 +36,19 @@ namespace Stealth
             freeLookVCam.OnTargetObjectWarped(transform, positionDelta:transform.position - freeLookVCam.transform.position - Vector3.forward);
         }
 
+        private void Start() => input.EnablePlayerActions();
+
         private void Update()
         {
             HandleMovement();
-            //UpdateAnimator();
+            UpdateAnimator();
         }
+
+        private void UpdateAnimator()
+        {
+            animator.SetFloat(Speed, currentSpeed);
+        }
+
 
         private void HandleMovement()
         {
@@ -78,5 +88,7 @@ namespace Stealth
         {
             currentSpeed = Mathf.SmoothDamp(currentSpeed, Value, ref velocity, smoothTime);
         }
+        
+        void OnValidate() => this.ValidateRefs();
     }
 }
