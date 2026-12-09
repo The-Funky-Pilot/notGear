@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Net.Http.Headers;
 using KBCore.Refs;
 using Unity.Cinemachine;
+
 using UnityEngine;
 
 
@@ -19,6 +21,8 @@ namespace Stealth
         [SerializeField]  float rotationSpeed = 15f;
         [SerializeField] float smoothTime = 0.2f;
         
+
+        
         const float Zerof = 0f;
         
         float currentSpeed;
@@ -28,20 +32,38 @@ namespace Stealth
 
         Transform mainCam;
 
+        private StateMachine stateMachine;
+
         private void Awake()
         {
             mainCam = Camera.main.transform;
             freeLookVCam.Follow = transform;
             freeLookVCam.LookAt = transform;
             freeLookVCam.OnTargetObjectWarped(transform, positionDelta:transform.position - freeLookVCam.transform.position - Vector3.forward);
+            
+            stateMachine = new StateMachine();
+
+            var locomotionState = new LocomotionState(this, animator);
+            
+            stateMachine.SetState(locomotionState);
+            
+  
         }
+        
+        void At(IState from, IState to, IPredicate condition) => stateMachine.AddTransition(from, to, condition);
+        void Any(IState to, IPredicate condition) => stateMachine.AddAnyTransition(to, condition);
 
         private void Start() => input.EnablePlayerActions();
 
         private void Update()
         {
-            HandleMovement();
+            stateMachine.update();
             UpdateAnimator();
+        }
+
+        private void FixedUpdate()
+        {
+            stateMachine.FixedUpdate();
         }
 
         private void UpdateAnimator()
@@ -50,7 +72,7 @@ namespace Stealth
         }
 
 
-        private void HandleMovement()
+        public void HandleMovement()
         {
             var movementDirection = new Vector3(input.Direction.x, y: 0f, z: input.Direction.y).normalized;
             
@@ -70,7 +92,7 @@ namespace Stealth
             }
         }
 
-            void HandleCharacterController(Vector3 adjustedDirection)
+        void HandleCharacterController(Vector3 adjustedDirection)
         {
             var adjustedMovement = adjustedDirection * (moveSpeed * Time.deltaTime);
             controller.Move(adjustedMovement);

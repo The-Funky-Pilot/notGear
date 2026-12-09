@@ -1,7 +1,7 @@
 using Stealth;
 using UnityEngine;
 
-namespace MyNamespace
+namespace Stealth
 {
     public class LocomotionState : BaseState
     {
@@ -16,7 +16,7 @@ namespace MyNamespace
 
         public override void FixedUpdate()
         {
-            player.Move();
+            player.HandleMovement();
         }
     }
 }

@@ -26,7 +26,8 @@ namespace Stealth
 
     public void SetState(IState state)
     {
-        current = nodes[state.GetType()];
+        current = GetOrAddNode(state);
+        //current = nodes[state.GetType()];
         current.State?.OnEnter();
     }
 

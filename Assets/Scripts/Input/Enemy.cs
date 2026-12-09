@@ -1,0 +1,35 @@
+﻿using System;
+using KBCore.Refs;
+using UnityEngine;
+using UnityEngine.AI;
+
+namespace Stealth
+{
+    [RequireComponent(typeof(NavMeshAgent))]
+    public class Enemy : MonoBehaviour
+    {
+        [SerializeField, Self] private NavMeshAgent agent;
+        [SerializeField, Child] private Animator animator;
+        
+        StateMachine stateMachine;
+
+        private void OnValidate() => this.ValidateRefs();
+
+        private void Start()
+        {
+            stateMachine = new StateMachine();
+        }
+        void At(IState from, IState to, IPredicate condition) => stateMachine.AddTransition(from, to, condition);
+        void Any(IState to, IPredicate condition) => stateMachine.AddAnyTransition(to, condition);
+
+        private void Update()
+        {
+            stateMachine.update();
+        }
+
+        private void FixedUpdate()
+        {
+            stateMachine.FixedUpdate();
+        }
+    }
+}
