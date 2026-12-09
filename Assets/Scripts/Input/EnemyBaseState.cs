@@ -16,7 +16,7 @@ namespace Stealth
         
         protected const float crossfadeDuration = 0.5f;
 
-        protected EnemyBaseState(Enemy enemy, Animator animator)
+        public EnemyBaseState(Enemy enemy, Animator animator)
         {
             this.enemy = enemy;
             this.animator = animator;

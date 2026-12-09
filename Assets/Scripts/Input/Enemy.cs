@@ -1,5 +1,6 @@
 ﻿using System;
 using KBCore.Refs;
+using Stealth;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -11,6 +12,8 @@ namespace Stealth
         [SerializeField, Self] private NavMeshAgent agent;
         [SerializeField, Child] private Animator animator;
         
+        [SerializeField] float wanderRadius = 10f;
+        
         StateMachine stateMachine;
 
         private void OnValidate() => this.ValidateRefs();
@@ -19,7 +22,7 @@ namespace Stealth
         {
             stateMachine = new StateMachine();
             
-            var wanderState = new EnemyWanderState(this, animator, agent, 5);
+            var wanderState = new EnemyWanderState(this, animator, agent, wanderRadius);
             
             Any(wanderState, new  FuncPredicate(() => true));
             
