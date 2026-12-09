@@ -23,6 +23,7 @@ namespace Stealth
             stateMachine = new StateMachine();
             
             var wanderState = new EnemyWanderState(this, animator, agent, wanderRadius);
+            var chaseState = new EnemyChaseState(this, animator, agent, player);
             
             Any(wanderState, new  FuncPredicate(() => true));
             
