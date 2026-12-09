@@ -1,25 +1,44 @@
-﻿namespace Stealth
+﻿using UnityEngine;
+
+namespace Stealth
 {
     public class EnemyBaseState : IState
     {
-        public void OnEnter()
+
+        protected readonly Enemy enemy;
+        protected readonly Animator animator;
+        
+        protected static readonly int IdleHash = Animator.StringToHash("idleMush");
+        protected static readonly int WalkHash = Animator.StringToHash("WalkMush");
+        protected static readonly int DieHash = Animator.StringToHash("DieMush");
+        protected static readonly int RunHash = Animator.StringToHash("RunMush");
+        protected static readonly int AttackHash = Animator.StringToHash("AtckMush");
+        
+        protected const float crossfadeDuration = 0.5f;
+
+        protected EnemyBaseState(Enemy enemy, Animator animator)
         {
-            throw new System.NotImplementedException();
+            this.enemy = enemy;
+            this.animator = animator;
+        }
+        public virtual void OnEnter()
+        {
+            //noop
         }
 
-        public void Update()
+        public virtual void Update()
         {
-            throw new System.NotImplementedException();
+            //noop
         }
 
-        public void FixedUpdate()
+        public virtual void FixedUpdate()
         {
-            throw new System.NotImplementedException();
+            //noop
         }
 
-        public void OnExit()
+        public virtual void OnExit()
         {
-            throw new System.NotImplementedException();
+            //noop
         }
     }
 }
