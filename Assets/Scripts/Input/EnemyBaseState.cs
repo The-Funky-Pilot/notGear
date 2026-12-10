@@ -8,7 +8,7 @@ namespace Stealth
         protected readonly Enemy enemy;
         protected readonly Animator animator;
         
-        protected static readonly int IdleHash = Animator.StringToHash("idleMush");
+        protected static readonly int IdleHash = Animator.StringToHash("IdleMush");
         protected static readonly int WalkHash = Animator.StringToHash("WalkMush");
         protected static readonly int DieHash = Animator.StringToHash("DieMush");
         protected static readonly int RunHash = Animator.StringToHash("RunMush");
