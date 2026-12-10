@@ -12,12 +12,19 @@ namespace Stealth
         [SerializeField] private float range = 50f;
         [SerializeField]float fireRate = 0.5f;
         [SerializeField] private LayerMask hitMask = ~0;
+        [SerializeField] private int maxAmmo = 3;
+        int currentAmmo;
 
   
         private float nextFireTime;
         private bool IsFiring;
+        
+        public event Action<int> OnAmmoChanged;
 
-
+        private void Awake()
+        {
+            currentAmmo = maxAmmo;
+        }
 
         private void OnEnable() => input.Fire += OnFire;
 
@@ -27,12 +34,21 @@ namespace Stealth
 
         void Update()
         {
-            if (IsFiring && Time.time >= nextFireTime) Shoot();
+            if (IsFiring && currentAmmo > 0 && Time.time >= nextFireTime) Shoot();
+        }
+
+        public void AddAmmo(int amount)
+        {
+            currentAmmo = Mathf.Min(currentAmmo + amount, maxAmmo);
+            OnAmmoChanged.Invoke(currentAmmo);
         }
 
         void Shoot()
         {
             nextFireTime = Time.time + 1f / fireRate;
+            
+            currentAmmo--;
+            OnAmmoChanged?.Invoke(currentAmmo);
             
             Vector3 origin = gun != null ? gun.position : transform.position + Vector3.up;
             Vector3 direction = transform.forward;
