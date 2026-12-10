@@ -30,6 +30,8 @@ namespace Stealth
         {
             Collected++;
             OnProgress?.Invoke(Collected, requiredItems);
+            
+            Debug.Log("objective collected");
         }
     }
 }
