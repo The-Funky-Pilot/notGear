@@ -7,9 +7,11 @@ using UnityEngine.AI;
 namespace Stealth
 {
     [RequireComponent(typeof(NavMeshAgent))]
+    [RequireComponent(typeof(PlayerDetector))]
     public class Enemy : MonoBehaviour
     {
         [SerializeField, Self] private NavMeshAgent agent;
+        [SerializeField, Self] private PlayerDetector playerDetector;
         [SerializeField, Child] private Animator animator;
         
         [SerializeField] float wanderRadius = 10f;
@@ -23,9 +25,12 @@ namespace Stealth
             stateMachine = new StateMachine();
             
             var wanderState = new EnemyWanderState(this, animator, agent, wanderRadius);
-            var chaseState = new EnemyChaseState(this, animator, agent, player);
+            var chaseState = new EnemyChaseState(this, animator, agent, playerDetector.player);
             
-            Any(wanderState, new  FuncPredicate(() => true));
+            At(wanderState, chaseState, new FuncPredicate(() => playerDetector.canDetectPlayer()));
+            At(chaseState, wanderState, new FuncPredicate(() => !playerDetector.canDetectPlayer()));
+            
+
             
             stateMachine.SetState(wanderState);
         }
