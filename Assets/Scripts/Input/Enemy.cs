@@ -14,6 +14,9 @@ namespace Stealth
         [SerializeField, Self] private PlayerDetector playerDetector;
         [SerializeField, Child] private Animator animator;
         
+        [SerializeField] Transform[] waypoints;
+        [SerializeField] float waitTime = 2f;
+        
         [SerializeField] float wanderRadius = 10f;
         
         StateMachine stateMachine;
@@ -24,7 +27,7 @@ namespace Stealth
         {
             stateMachine = new StateMachine();
             
-            var wanderState = new EnemyWanderState(this, animator, agent, wanderRadius);
+            var wanderState = new EnemyPatrolState(this, animator, agent, waypoints, waitTime);
             var chaseState = new EnemyChaseState(this, animator, agent, playerDetector.player);
             
             At(wanderState, chaseState, new FuncPredicate(() => playerDetector.canDetectPlayer()));
