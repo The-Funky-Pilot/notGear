@@ -16,9 +16,23 @@ namespace Stealth
         
         [SerializeField] Transform[] waypoints;
         [SerializeField] float waitTime = 2f;
-        
 
-        
+        [SerializeField, Self] private Health health;
+
+        void OnEnable() => health.OnDeath += Die;
+
+        private void OnDisable() => health.OnDeath -= Die;
+
+        void Die()
+        {
+            agent.enabled = false;
+            enabled = false;
+            animator.Play("DieMush");
+            Destroy(gameObject, 3f);
+        }
+
+
+
         StateMachine stateMachine;
 
         private void OnValidate() => this.ValidateRefs();

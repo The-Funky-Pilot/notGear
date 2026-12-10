@@ -13,11 +13,11 @@ namespace Stealth
         [SerializeField]float fireRate = 0.5f;
         [SerializeField] private LayerMask hitMask = ~0;
 
-        private Camera cam;
+  
         private float nextFireTime;
         private bool IsFiring;
 
-        private void Awake() => cam = Camera.main;
+
 
         private void OnEnable() => input.Fire += OnFire;
 
@@ -34,10 +34,12 @@ namespace Stealth
         {
             nextFireTime = Time.time + 1f / fireRate;
             
-            transform.rotation = Quaternion.Euler(0f, cam.transform.rotation.eulerAngles.y, 0f);
+            Vector3 origin = gun != null ? gun.position : transform.position + Vector3.up;
+            Vector3 direction = transform.forward;
             
-            var ray = new Ray(cam.transform.position, cam.transform.forward);
-            Vector3 endPoint = ray.origin + ray.direction * range;
+            
+            var ray = new Ray(origin, direction);
+            Vector3 endPoint = origin + direction * range;
 
             if (Physics.Raycast(ray, out var hit, range, hitMask, QueryTriggerInteraction.Ignore))
             {
@@ -45,7 +47,9 @@ namespace Stealth
                 hit.collider.GetComponentInParent<IDamagable>()?.TakeDamage(damage);
             }
             
-            Debug.DrawLine(gun != null ? gun.position : transform.position, endPoint, Color.red, 0.1f);
+            Debug.DrawLine(origin, endPoint, Color.red, 1f);
+            
+            Debug.Log("shotsfired");
         }
 
         private void OnValidate() => this.ValidateRefs();
