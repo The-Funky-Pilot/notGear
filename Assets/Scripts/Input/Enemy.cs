@@ -17,7 +17,7 @@ namespace Stealth
         [SerializeField] Transform[] waypoints;
         [SerializeField] float waitTime = 2f;
         
-        [SerializeField] float wanderRadius = 10f;
+
         
         StateMachine stateMachine;
 

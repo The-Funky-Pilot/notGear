@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -38,6 +39,8 @@ namespace Stealth
         {
             Move.Invoke(arg0:context.ReadValue<Vector2>());
         }
+        
+        public event Action<bool> Fire = delegate { };
 
         public void OnLook(InputAction.CallbackContext context)
         {
@@ -48,7 +51,15 @@ namespace Stealth
 
         public void OnFire(InputAction.CallbackContext context)
         {
-            //noop
+            switch (context.phase)
+            {
+                case InputActionPhase.Started:
+                Fire.Invoke(true);
+                break;
+                case InputActionPhase.Canceled:
+                Fire.Invoke(false);
+                break;
+            }
         }
 
         public void OnMouseControlCamera(InputAction.CallbackContext context)
@@ -73,6 +84,9 @@ namespace Stealth
         {
             //noop
         }
+
+
+
     }
 
 }
