@@ -34,7 +34,7 @@ namespace Stealth
             if (isDead) return;
                 
             currentHealth = Mathf.Min(currentHealth + amount, maxHealth);
-            OnHealthChanged.Invoke(currentHealth, maxHealth);
+            OnHealthChanged?.Invoke(currentHealth, maxHealth);
         }
 
     }

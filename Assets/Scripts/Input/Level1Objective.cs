@@ -11,6 +11,8 @@ namespace Stealth
 
         [SerializeField] private int requiredItems = 1;
         [SerializeField] private float timeLimit = 60f;
+        [SerializeField] private Health health;
+        [SerializeField] private float DeathDelay = 2f;
         
         public int Collected {get; private set;}
         public bool IsComplete => Collected >= requiredItems;
@@ -27,6 +29,8 @@ namespace Stealth
             timer.OnTimerstop += HandleTimerStop;
         }
 
+        private void OnEnable() => health.OnDeath += HandleDeath;
+        private void OnDisable() => health.OnDeath -= HandleDeath;
 
 
         private void OnDestroy()
@@ -48,6 +52,12 @@ namespace Stealth
             OnProgress?.Invoke(Collected, requiredItems);
             
             Debug.Log("objective collected");
+        }
+
+        private void HandleDeath()
+        {
+         timer.Pause();
+         Invoke(nameof(HandleTimerStop), DeathDelay);
         }
 
         private void HandleTimerStop()

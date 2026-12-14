@@ -13,6 +13,9 @@ namespace Stealth
         [SerializeField, Self] private NavMeshAgent agent;
         [SerializeField, Self] private PlayerDetector playerDetector;
         [SerializeField, Child] private Animator animator;
+        [SerializeField] Transform muzzle;
+        [SerializeField] float attackRange = 10f;
+        [SerializeField] float attackDamage = 10f;
         
         [SerializeField] Transform[] waypoints;
         [SerializeField] float waitTime = 2f;
@@ -43,11 +46,12 @@ namespace Stealth
             
             var wanderState = new EnemyPatrolState(this, animator, agent, waypoints, waitTime);
             var chaseState = new EnemyChaseState(this, animator, agent, playerDetector.player);
+            var attackState = new EnemyAttackState(animator, agent, playerDetector.player, attackDamage, CanShoot);
             
             At(wanderState, chaseState, new FuncPredicate(() => playerDetector.canDetectPlayer()));
             At(chaseState, wanderState, new FuncPredicate(() => !playerDetector.canDetectPlayer()));
-            
-
+            At(chaseState, attackState, new FuncPredicate(() => playerDetector.canDetectPlayer() && CanShoot()));
+            At(attackState, chaseState, new FuncPredicate(() => !playerDetector.canDetectPlayer() || !CanShoot()));
             
             stateMachine.SetState(wanderState);
         }
@@ -62,6 +66,14 @@ namespace Stealth
         private void FixedUpdate()
         {
             stateMachine.FixedUpdate();
+        }
+        
+        bool CanShoot()
+        {
+            Vector3 direction = playerDetector.player.position + Vector3.up - muzzle.position;
+
+            return Physics.Raycast(muzzle.position, direction.normalized, out var hit, attackRange, ~0, QueryTriggerInteraction.Ignore)
+                   && hit.collider.GetComponentInParent<PlayerController>() != null;
         }
     }
 }
