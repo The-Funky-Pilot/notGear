@@ -24,8 +24,15 @@ namespace Stealth
 
         public override void OnEnter()
         {
-            if (waypoints == null || waypoints.Length == 0) return;
+            
             isWaiting = false;
+            
+            if (waypoints == null || waypoints.Length == 0)
+            {
+                animator.CrossFade(IdleHash, crossfadeDuration);
+                return;
+            }
+            
             animator.CrossFade(WalkHash, crossfadeDuration);
             agent.SetDestination(waypoints[currentIndex].position);
         }
@@ -53,6 +60,7 @@ namespace Stealth
             {
                 isWaiting = true;
                 waitTimer.Start();
+                animator.CrossFade(IdleHash, crossfadeDuration);
             }
         }
 
