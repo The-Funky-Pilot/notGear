@@ -15,6 +15,7 @@ namespace Stealth
         [SerializeField, Self] Animator animator;
         [SerializeField, Anywhere] CinemachineCamera freeLookVCam;
         [SerializeField, Anywhere] InputReader input;
+        [SerializeField, Self] Health Health;
         
         [Header("Settings")]
         [SerializeField]  float moveSpeed = 6f;
@@ -44,6 +45,8 @@ namespace Stealth
             stateMachine = new StateMachine();
 
             var locomotionState = new LocomotionState(this, animator);
+            var deathState = new DeathState(this, animator);
+            Any(deathState, new FuncPredicate(() => Health.isDead) );
             
             stateMachine.SetState(locomotionState);
             

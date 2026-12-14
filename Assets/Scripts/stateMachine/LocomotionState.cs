@@ -14,7 +14,7 @@ namespace Stealth
             animator.CrossFade(LocomotionHash, CrossFadeDuration);
         }
 
-        public override void FixedUpdate()
+        public override void Update()
         {
             player.HandleMovement();
         }

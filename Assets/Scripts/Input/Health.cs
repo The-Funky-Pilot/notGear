@@ -25,6 +25,9 @@ namespace Stealth
 
             if (isDead) OnDeath?.Invoke();
         }
+        
+        [ContextMenu("KillTest")]
+        void KillTest() => TakeDamage(maxHealth);
 
         public void Heal(float amount)
         {

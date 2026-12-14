@@ -80,6 +80,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1691260113314563210, guid: c3c76a247c7e43b19a40ebfcfefa8f19, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 80ed651b58c5b034eb574d7c9a43f50e, type: 2}
     - target: {fileID: 1997902569578628670, guid: c3c76a247c7e43b19a40ebfcfefa8f19, type: 3}
       propertyPath: m_Name
       value: Mushroom
@@ -100,6 +104,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1997902569578628670, guid: c3c76a247c7e43b19a40ebfcfefa8f19, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3775006173774750380}
+    - targetCorrespondingSourceObject: {fileID: 1997902569578628670, guid: c3c76a247c7e43b19a40ebfcfefa8f19, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1514064077320993208}
   m_SourcePrefab: {fileID: 100100000, guid: c3c76a247c7e43b19a40ebfcfefa8f19, type: 3}
 --- !u!1 &4634180898483797689 stripped
 GameObject:
@@ -166,7 +173,12 @@ MonoBehaviour:
   agent: {fileID: 3283072783915270650}
   playerDetector: {fileID: 3775006173774750380}
   animator: {fileID: 5516490803955055629}
-  wanderRadius: 10
+  waypoints:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  waitTime: 2
+  health: {fileID: 1514064077320993208}
 --- !u!114 &3775006173774750380
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183,6 +195,19 @@ MonoBehaviour:
   detectionRadius: 10
   innerdetectionRadius: 5
   detectionCooldown: 1
+--- !u!114 &1514064077320993208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4634180898483797689}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf12348a72af4eb3b8ee56c2953dc557, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stealth.Health
+  maxHealth: 100
 --- !u!4 &5405509593754674179 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1221083948262841476, guid: c3c76a247c7e43b19a40ebfcfefa8f19, type: 3}
