@@ -10,14 +10,15 @@ namespace Stealth
 {
     public class PlayerController : MonoBehaviour
     {
-        [Header("References")]
+
         [SerializeField, Self] CharacterController controller;
         [SerializeField, Self] Animator animator;
         [SerializeField, Anywhere] CinemachineCamera freeLookVCam;
         [SerializeField, Anywhere] InputReader input;
         [SerializeField, Self] Health Health;
+        [SerializeField] private Playergun playerGun;
         
-        [Header("Settings")]
+
         [SerializeField]  float moveSpeed = 6f;
         [SerializeField]  float rotationSpeed = 15f;
         [SerializeField] float smoothTime = 0.2f;
@@ -77,9 +78,16 @@ namespace Stealth
 
         public void HandleMovement()
         {
-            var movementDirection = new Vector3(input.Direction.x, y: 0f, z: input.Direction.y).normalized;
+            
+            var movementDirection = playerGun.IsShooting
+                ? Vector3.zero
+                : new Vector3(input.Direction.x, 0f, input.Direction.y).normalized;
+            
+            //var movementDirection = new Vector3(input.Direction.x, y: 0f, z: input.Direction.y).normalized;
             
             var adjustedDirection =  Quaternion.AngleAxis(mainCam.eulerAngles.y, Vector3.up) * movementDirection;
+            
+            
             
             if (adjustedDirection.magnitude > Zerof)
             {

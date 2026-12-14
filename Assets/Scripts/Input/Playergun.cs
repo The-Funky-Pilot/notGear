@@ -13,9 +13,13 @@ namespace Stealth
         [SerializeField]float fireRate = 0.5f;
         [SerializeField] private LayerMask hitMask = ~0;
         [SerializeField] private int maxAmmo = 3;
+        [SerializeField] private Animator animator;
+        [SerializeField] private float shootDuration  = 0.5f;
+        
         int currentAmmo;
 
-  
+        private float shootEndTime;
+        public bool IsShooting => Time.time < shootEndTime;
         private float nextFireTime;
         private bool IsFiring;
         
@@ -40,11 +44,15 @@ namespace Stealth
         public void AddAmmo(int amount)
         {
             currentAmmo = Mathf.Min(currentAmmo + amount, maxAmmo);
-            OnAmmoChanged.Invoke(currentAmmo);
+            OnAmmoChanged?.Invoke(currentAmmo);
         }
 
         void Shoot()
         {
+            
+            shootEndTime = Time.time + shootDuration;
+            animator.SetTrigger("Shoot");
+            
             nextFireTime = Time.time + 1f / fireRate;
             
             currentAmmo--;

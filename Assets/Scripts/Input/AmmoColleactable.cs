@@ -8,9 +8,12 @@ namespace Stealth
 
         protected override bool OnCollected(GameObject collectable)
         {
-            var gun = collectable.GetComponent<Playergun>();
+
+            
+            var gun = collectable.GetComponentInChildren<Playergun>(true);
             if (gun == null) return false;
             gun.AddAmmo(ammoAmount);
+            Debug.Log("ammo added, pickup should now be destroyed", this);
             return true;
         }
     }

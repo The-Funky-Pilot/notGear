@@ -14,5 +14,6 @@ namespace Stealth
             health.Heal(healAmount);
             return true;
         }
+        
     }
 }

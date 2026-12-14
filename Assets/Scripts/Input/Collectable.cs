@@ -7,7 +7,7 @@ namespace Stealth
     {
         
         
-    void reset() => GetComponent<Collider>().isTrigger = true;
+    void Reset() => GetComponent<Collider>().isTrigger = true;
 
     void OnTriggerEnter(Collider other)
     {
