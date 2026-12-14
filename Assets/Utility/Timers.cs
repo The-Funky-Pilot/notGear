@@ -66,6 +66,8 @@ namespace Utilities
         
         public bool isFinished => Time <= 0;
         
+        public float Remaining => Mathf.Max(Time, 0f); 
+        
         public void reset() => Time = initialTime;
 
         public void Reset(float newTime)
