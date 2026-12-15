@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Stealth.SoundData
   clips:
   - {fileID: 8300000, guid: 246eee8e3c1f16248b06a857845050f0, type: 3}
-  volume: 1
+  volume: 0.5
   pitch: {x: 0.95, y: 1.05}
