@@ -14,23 +14,28 @@ namespace Stealth
         readonly Transform player;
         readonly float damage;
         readonly Func<bool> canShoot;
+        private readonly GameObject gunModel;
+        private readonly ParticleSystem muzzleFlash;
 
         float nextAttackTime, fireTime;
         bool shotPending;
 
-        public EnemyAttackState(Animator animator, NavMeshAgent agent, Transform player, float damage, Func<bool> canShoot)
+        public EnemyAttackState(Animator animator, NavMeshAgent agent, Transform player, float damage, Func<bool> canShoot, GameObject gunModel, ParticleSystem muzzleFlash)
         {
             this.animator = animator;
             this.agent = agent;
             this.player = player;
             this.damage = damage;
             this.canShoot = canShoot;
+            this.gunModel = gunModel;
+            this.muzzleFlash = muzzleFlash;
         }
 
         public void OnEnter()
         {
             agent.isStopped = true;
             agent.velocity = Vector3.zero;
+           
         }
 
         public void Update()
@@ -41,10 +46,12 @@ namespace Stealth
 
             if (Time.time >= nextAttackTime)
             {
-                animator.Play("Attack", 0, 0f);
+                animator.Play("AtckMush", 0, 0f);
+                gunModel.SetActive(true);
                 nextAttackTime = Time.time + Cooldown;
                 fireTime = Time.time + AimTime;
                 shotPending = true;
+                muzzleFlash.Play();
             }
 
             if (shotPending && Time.time >= fireTime)
@@ -60,6 +67,7 @@ namespace Stealth
         {
             shotPending = false;
             agent.isStopped = false;
+            gunModel.SetActive(false);
         }
     }
 }

@@ -15,6 +15,9 @@ namespace Stealth
         [SerializeField] private int maxAmmo = 3;
         [SerializeField] private Animator animator;
         [SerializeField] private float shootDuration  = 0.5f;
+
+        [SerializeField] private GameObject gunModel;
+        [SerializeField] private ParticleSystem muzzleFlash;
         
         int currentAmmo;
 
@@ -28,6 +31,7 @@ namespace Stealth
         private void Awake()
         {
             currentAmmo = maxAmmo;
+            gunModel.SetActive(false);
         }
 
         private void OnEnable() => input.Fire += OnFire;
@@ -39,6 +43,8 @@ namespace Stealth
         void Update()
         {
             if (IsFiring && currentAmmo > 0 && Time.time >= nextFireTime) Shoot();
+            
+            if(gunModel.activeSelf && !IsShooting) gunModel.SetActive(false);
         }
 
         public void AddAmmo(int amount)
@@ -49,9 +55,11 @@ namespace Stealth
 
         void Shoot()
         {
-            
             shootEndTime = Time.time + shootDuration;
             animator.SetTrigger("Shoot");
+            gunModel.SetActive(true);
+            muzzleFlash.Play();
+            
             
             nextFireTime = Time.time + 1f / fireRate;
             
@@ -72,6 +80,8 @@ namespace Stealth
             }
             
             Debug.DrawLine(origin, endPoint, Color.red, 1f);
+            
+            IsFiring = false;
             
             Debug.Log("shotsfired");
         }

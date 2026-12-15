@@ -16,6 +16,8 @@ namespace Stealth
         [SerializeField] Transform muzzle;
         [SerializeField] float attackRange = 10f;
         [SerializeField] float attackDamage = 10f;
+        [SerializeField] private GameObject gunModel;
+        [SerializeField] private ParticleSystem muzzleFlash;
         
         [SerializeField] Transform[] waypoints;
         [SerializeField] float waitTime = 2f;
@@ -42,11 +44,13 @@ namespace Stealth
 
         private void Start()
         {
+            gunModel.SetActive(false);
+            
             stateMachine = new StateMachine();
             
             var wanderState = new EnemyPatrolState(this, animator, agent, waypoints, waitTime);
             var chaseState = new EnemyChaseState(this, animator, agent, playerDetector.player);
-            var attackState = new EnemyAttackState(animator, agent, playerDetector.player, attackDamage, CanShoot);
+            var attackState = new EnemyAttackState(animator, agent, playerDetector.player, attackDamage, CanShoot, gunModel, muzzleFlash);
             
             At(wanderState, chaseState, new FuncPredicate(() => playerDetector.canDetectPlayer()));
             At(chaseState, wanderState, new FuncPredicate(() => !playerDetector.canDetectPlayer()));
