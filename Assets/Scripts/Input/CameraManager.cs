@@ -8,6 +8,7 @@ namespace Stealth
 {
     public class CameraManager : MonoBehaviour
     {
+        
         [Header("References")]
         [SerializeField, Anywhere] InputReader input;
         [SerializeField, Anywhere] CinemachineCamera freeLookVCam;
