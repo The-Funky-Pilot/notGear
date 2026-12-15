@@ -16,6 +16,7 @@ namespace Stealth
         readonly Func<bool> canShoot;
         private readonly GameObject gunModel;
         private readonly ParticleSystem muzzleFlash;
+        readonly CharacterAudio characterAudio;
 
         float nextAttackTime, fireTime;
         bool shotPending;
@@ -29,6 +30,7 @@ namespace Stealth
             this.canShoot = canShoot;
             this.gunModel = gunModel;
             this.muzzleFlash = muzzleFlash;
+            characterAudio = animator.GetComponent<CharacterAudio>();
         }
 
         public void OnEnter()
@@ -47,16 +49,19 @@ namespace Stealth
             if (Time.time >= nextAttackTime)
             {
                 animator.Play("AtckMush", 0, 0f);
+                characterAudio.Attack();
                 gunModel.SetActive(true);
                 nextAttackTime = Time.time + Cooldown;
                 fireTime = Time.time + AimTime;
                 shotPending = true;
                 muzzleFlash.Play();
+                
             }
 
             if (shotPending && Time.time >= fireTime)
             {
                 shotPending = false;
+                
                 if (canShoot()) player.GetComponentInChildren<IDamagable>()?.TakeDamage(damage);
             }
         }

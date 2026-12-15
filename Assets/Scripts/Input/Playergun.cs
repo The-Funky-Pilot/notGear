@@ -18,6 +18,7 @@ namespace Stealth
 
         [SerializeField] private GameObject gunModel;
         [SerializeField] private ParticleSystem muzzleFlash;
+        [SerializeField] CharacterAudio characterAudio;
         
         int currentAmmo;
 
@@ -58,6 +59,7 @@ namespace Stealth
             shootEndTime = Time.time + shootDuration;
             animator.SetTrigger("Shoot");
             gunModel.SetActive(true);
+            characterAudio.Attack();
             muzzleFlash.Play();
             
             
