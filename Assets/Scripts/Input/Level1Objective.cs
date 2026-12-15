@@ -13,6 +13,8 @@ namespace Stealth
         [SerializeField] private float timeLimit = 60f;
         [SerializeField] private Health health;
         [SerializeField] private float DeathDelay = 2f;
+        [SerializeField] private GameObject deathScreen;
+        [SerializeField] private string MainMenu = "MenuScene";
         
         public int Collected {get; private set;}
         public bool IsComplete => Collected >= requiredItems;
@@ -21,12 +23,14 @@ namespace Stealth
         public event Action<int, int> OnProgress;
 
         private CountdownTimer timer;
+        private bool screenShown;
 
         void Awake()
         {
             Instance = this;
             timer = new CountdownTimer(timeLimit);
-            timer.OnTimerstop += HandleTimerStop;
+            timer.OnTimerstop += Respawn;
+            Time.timeScale = 1f;
         }
 
         private void OnEnable() => health.OnDeath += HandleDeath;
@@ -62,6 +66,24 @@ namespace Stealth
 
         private void HandleTimerStop()
         {
+            if (screenShown) return;
+            screenShown = true;
+            
+            deathScreen.SetActive(true);
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            Time.timeScale = 0f;
+        }
+
+        public void GoToMenu()
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(MainMenu);
+        }
+
+        public void Respawn()
+        {
+            Time.timeScale = 1f;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }
