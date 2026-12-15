@@ -12,6 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 541262edf92a47d697ff70caf42e1056, type: 3}
   m_Name: PlayerSteps
   m_EditorClassIdentifier: Assembly-CSharp::Stealth.SoundData
-  clips: []
-  volume: 1
+  clips:
+  - {fileID: 8300000, guid: 8e075134c9979d44db2a4ed2a03a910b, type: 3}
+  - {fileID: 8300000, guid: 00b531f96f3c3a746b62114768142008, type: 3}
+  - {fileID: 8300000, guid: 82735d352e8eb814f999afdce040cf19, type: 3}
+  - {fileID: 8300000, guid: f561a7ced4a51e64abdaeb209f693e5e, type: 3}
+  volume: 0.349
   pitch: {x: 0.95, y: 1.05}

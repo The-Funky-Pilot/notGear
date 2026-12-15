@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 541262edf92a47d697ff70caf42e1056, type: 3}
   m_Name: PlayeGun
   m_EditorClassIdentifier: Assembly-CSharp::Stealth.SoundData
-  clips: []
+  clips:
+  - {fileID: 8300000, guid: 80978e4de4d042646bd481331a4ea3fa, type: 3}
   volume: 1
   pitch: {x: 0.95, y: 1.05}
