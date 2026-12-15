@@ -17,6 +17,7 @@ namespace Stealth
         public override void OnEnter()
         {
             Debug.Log("Chase");
+            animator.GetComponent<CharacterAudio>()?.Alert();
             animator.CrossFade(RunHash, crossfadeDuration);
         }
 
